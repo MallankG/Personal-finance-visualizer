@@ -30,3 +30,5 @@ next-env.d.ts
 budgets.json
 categories.json
 expenses.json
+# local env files
+.env*.local

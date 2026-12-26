@@ -40,7 +40,6 @@ import {
 import { useToast } from "@/components/ui/use-toast"
 import type { Transaction, Category } from "@/lib/db/models"
 import { deleteTransaction } from "@/app/actions/transactions"
-import { Select } from "@/components/ui/select"
 import { format } from "date-fns"
 
 interface TransactionsTableProps {

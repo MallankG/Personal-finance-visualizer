@@ -1,49 +1,80 @@
 # Personal Finance Visualizer
 
-Personal Finance Visualizer is a modern web application that helps you track, analyze, and visualize your personal finances. It provides interactive dashboards and charts to give you insights into your spending habits, budgets, and financial goals.
+A web app to track your spending, set monthly budgets and see where your money goes in simple charts.
 
-## Project Overview
-This project is designed to make personal finance management simple and visually engaging. You can add your transactions, categorize your expenses, set monthly budgets, and instantly see how your spending compares to your goals. The dashboard provides a clear overview of your financial health with easy-to-understand charts and tables.
+## What it does
 
-## Features
-- **Dashboard Overview:** Get a quick summary of your total expenses, top spending categories, and recent transactions.
-- **Budget vs Actual Comparison:** Visualize your planned budgets against your actual spending for each category with a side-by-side bar chart.
-- **Category-wise Expense Pie Chart:** See a breakdown of your expenses by category in a colorful pie chart.
-- **Monthly Expenses Bar Chart:** Track your spending trends over time with a monthly bar chart.
-- **Transactions Management:** Add, edit, and delete transactions. Filter and search your transaction history.
-- **Budgets Management:** Set and update monthly budgets for each category. Instantly see if you are over or under budget.
-- **Categories Management:** Create, edit, and organize your expense categories, each with a custom color and icon.
-- **Responsive UI:** Works seamlessly on desktop and mobile devices.
+- **Dashboard:** total expenses, top spending categories and recent transactions at a glance.
+- **Monthly expenses chart:** a bar chart of how much you spent each month.
+- **Expenses by category:** a pie chart that splits your spending by category.
+- **Budget vs actual:** a side-by-side bar chart of what you planned to spend and what you really spent in each category.
+- **Transactions:** add, edit and delete transactions. Sort, search and filter the list.
+- **Budgets:** set a budget for each category and see if you are over or under.
+- **Categories:** create and edit categories, each with its own color and icon.
+- Light and dark mode, and a layout that works on phones and desktops.
 
-## Tech Stack
-- **Next.js** (App Router)
-- **TypeScript**
-- **MongoDB**
-- **Recharts** (data visualization)
-- **Tailwind CSS**
+## Tech stack
 
-## Getting Started
-1. **Install dependencies:**
+- **Next.js 15** (App Router) with **TypeScript**
+- **Server Actions** (functions that run on the server but are called like normal functions from the page) for all reads and writes
+- **MongoDB** (official Node.js driver) for data
+- **Zod** to check form input on the server
+- **Recharts** for charts, **TanStack Table** for the transactions table
+- **Tailwind CSS** and shadcn/ui components
+
+## Run it locally
+
+You need Node.js and a MongoDB database (local or MongoDB Atlas).
+
+1. Install dependencies:
    ```bash
    npm install
    ```
-2. **Set up environment variables:**
-   - Copy `.env.example` to `.env` and fill in your MongoDB connection string and other secrets.
-3. **Run the development server:**
+2. Create a `.env` file with your MongoDB connection string:
+   ```
+   MONGODB_URI=<your MongoDB connection string>
+   ```
+   If `MONGODB_URI` is not set, the app tries `mongodb://localhost:27017/finance-visualizer`.
+3. Start the dev server:
    ```bash
    npm run dev
    ```
-4. **Open [http://localhost:3000](http://localhost:3000) in your browser.**
+4. Open http://localhost:3000.
 
-## Project Structure
-- `app/` - Next.js app directory (pages, layouts, API routes)
-- `components/` - Reusable UI and chart components
-- `lib/db/` - Database models and connection
-- `styles/` - Global styles
-- `public/` - Static assets
+Other scripts: `npm run build`, `npm run start`, `npm run lint`.
 
-## Data
-- Sample data files: `budgets.json`, `categories.json`, `expenses.json` (ignored by git)
+## Project structure
+
+```
+app/
+  page.tsx                Dashboard
+  transactions/           List, new and edit pages
+  budgets/                Budgets page
+  categories/             List, new and edit pages
+  actions/                Server Actions for transactions, budgets and categories
+components/
+  charts/                 Monthly, category and budget comparison charts
+  transactions/           Transaction form and table
+  budgets/                Budget form and table
+  categories/             Category form and grid
+  ui/                     shadcn/ui building blocks
+lib/db/
+  mongodb.ts              Shared MongoDB client
+  models.ts               Types for transactions, categories and budgets
+```
+
+## Why
+
+Most people do not know where their money goes each month. Bank apps show a long list of payments but not the big picture. I wanted one place where I can log spending, set a budget per category and see in a chart, right away, if I am on track.
+
+## What I learned
+
+- Using Next.js Server Actions for create, update and delete, and `revalidatePath` to refresh pages after a change.
+- Writing MongoDB aggregation pipelines (step-by-step queries that group and sum data) to build monthly totals and budget vs actual numbers.
+- Reusing one MongoDB connection in development so hot reload does not open a new connection each time.
+- Validating form data on the server with Zod before it reaches the database.
+- Building sortable, filterable tables with TanStack Table and charts with Recharts.
 
 ## License
-MIT
+
+MIT License with Claude Restriction. See [LICENSE](LICENSE).
