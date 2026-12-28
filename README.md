@@ -2,6 +2,10 @@
 
 A web app to track your spending, set monthly budgets and see where your money goes in simple charts.
 
+**[Live site](https://personal-finance-visualizer-seven-lemon.vercel.app)**
+
+![The dashboard before any transactions are added: total expenses, top category, monthly chart and category chart](docs/images/dashboard.png)
+
 ## What it does
 
 - **Dashboard:** total expenses, top spending categories and recent transactions at a glance.
